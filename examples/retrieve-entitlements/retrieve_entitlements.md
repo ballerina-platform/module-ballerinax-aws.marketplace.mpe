@@ -10,7 +10,7 @@ This example demonstrates how to retrieve customer entitlements for an AWS Marke
 
 - An AWS account with an AWS Marketplace product
 - AWS Access Key ID and Secret Access Key
-- Ballerina Swan Lake 2201.12.0 or later
+- Ballerina Swan Lake 2201.13.0 or later
 
 ## Configuration
 

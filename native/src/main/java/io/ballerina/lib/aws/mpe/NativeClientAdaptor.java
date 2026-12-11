@@ -18,6 +18,7 @@
 
 package io.ballerina.lib.aws.mpe;
 
+import io.ballerina.lib.aws.ClientConfigUtils;
 import io.ballerina.lib.aws.EndpointConfigUtils;
 import io.ballerina.lib.aws.auth.ProviderFactory;
 import io.ballerina.runtime.api.Environment;
@@ -43,11 +44,12 @@ public final class NativeClientAdaptor {
     private NativeClientAdaptor() {
     }
 
-    private static MarketplaceEntitlementClient buildClient(ConnectionConfig connectionConfig) {
+    static MarketplaceEntitlementClient buildClient(ConnectionConfig connectionConfig) {
         MarketplaceEntitlementClientBuilder builder = MarketplaceEntitlementClient.builder()
                 .region(connectionConfig.region())
                 .credentialsProvider(connectionConfig.credentialsProvider());
         EndpointConfigUtils.applyEndpointConfig(builder, connectionConfig.endpointConfig());
+        ClientConfigUtils.applyClientConfig(builder, connectionConfig.settings());
         return builder.build();
     }
 
